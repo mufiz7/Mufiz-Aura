@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mufiz Aura | Interactive Hand Mesh</title>
+    <meta name="description" content="An interactive AI hand-tracking web experiment featuring glowing nodes and dynamic physics-based connections.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- MediaPipe Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Live Video (hidden) and Canvas Layers -->
+        <video id="input-video" playsinline style="display:none"></video>
+        <canvas id="output-canvas"></canvas>
+
+        <!-- Glassmorphism HUD -->
+        <div class="hud top-bar">
+            <h1>Mufiz Aura</h1>
+            <p id="vibe-text">STUFF LIKE THIS VIBE</p>
+            <div class="status-indicator">
+                <span id="loading-text">Initializing AI Engine...</span>
+                <div class="spinner" id="loading-spinner"></div>
+            </div>
+        </div>
+
+        <div class="hud bottom-bar">
+            <div class="info-card">
+                <p>Move your hands to interact with the digital mesh.</p>
+                <div class="controls">
+                    <button id="toggle-camera" class="btn-premium">Disable Camera View</button>
+                    <button id="fullscreen-btn" class="btn-premium">Fullscreen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Overlay -->
+        <div id="start-overlay" class="overlay">
+            <div class="overlay-content">
+                <h2>Ready to enter the Aura?</h2>
+                <p>This experience uses your camera to track hand movements in real-time. No data is stored or transmitted.</p>
+                <button id="start-btn" class="btn-cta">Start Experience</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
